@@ -9,20 +9,18 @@ void main() {
 
 //Sends a GET request to backend in which fetches a unique number for the user which defines what # they have in the queue.
 Future<String> drawUniqueNumber() async {
-  print('drawUniqueNumber called');
   try {
     var response = await http.get(
       Uri.parse('http://localhost:5082/drawnumber'),
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Kunne ikke hente nummer');
+      throw Exception('Could not get unique number');
     }
   
     return response.body;
   }
   catch (e) {
-    print(e);
     rethrow;
   }
 }
@@ -37,7 +35,7 @@ Future<String> continuouslyGetQueueNumber() async {
       );
 
       if (response.statusCode != 200) {
-        throw Exception('Kunne ikke hente nummer');
+        throw Exception('Failed to get connection to API');
       }
       test = response.body;
 
