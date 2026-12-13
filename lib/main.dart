@@ -80,11 +80,9 @@ class _MyAppState extends State<MyApp> {
   }
 
   
-  
-  //Kører lige nu en metode som henter et nummer fra backend og sætter det til displayNumber.
-  //1. til at display brugerens unikke trukket nummer
-  //2. som gentagende gange kalder api'et i et loop som skal være 'currentnumber' og så er admins ansvar at opdaterer på den klient.
-  //3. ligger og svømmer rundt i backenden i queueService.cs
+  //Main widget that builds the entire view. It's being rebuilt if something changes internally.
+  //Widget tree is built using a basic 'Scaffold' with an AppBar.
+  //
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -108,18 +106,8 @@ class _MyAppState extends State<MyApp> {
             Text(displayNumberServicedInQueue, style: TextStyle(fontSize: 80, fontWeight: FontWeight.bold)),
             SizedBox(height: 70),
             Text('Your queue number is: $recievedUniqueNumberFromAPI', style: TextStyle(fontSize: 60, fontWeight: FontWeight.bold)),
-            
-            
-            ElevatedButton(
-              onPressed: () async {
-                isOn = !isOn;
-                if(isOn)
-                {
-                  await autoFetch();
-                }
-              },
-              child: Text('Auto fetch'),
-            ),
+
+            SizedBox(height: 30),
             
 
             ElevatedButton(
@@ -130,9 +118,24 @@ class _MyAppState extends State<MyApp> {
                 //Updates the state of the widget to display the new number. Widget 'build' is rebuilt with the changed state.
                 setState(() => recievedUniqueNumberFromAPI = result);
               },
-            child: Text('Draw number'),
+            child: Text('Draw number', style: TextStyle(fontSize: 24, color: Colors.black)),
             ),
 
+            
+            SizedBox(height: 50),
+            
+            
+            ElevatedButton(
+              onPressed: () async {
+                isOn = !isOn;
+                if(isOn)
+                {
+                  await autoFetch();
+                }
+              },
+              child: Text('Auto fetch', style: TextStyle(color: Colors.black)),
+            ),
+          
           ],
         ),
       ),
