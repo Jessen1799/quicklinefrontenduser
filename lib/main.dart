@@ -11,7 +11,7 @@ void main() {
 Future<String> drawUniqueNumber() async {
   try {
     var response = await http.get(
-      Uri.parse('http://localhost:5082/drawnumber'),
+      Uri.parse('http://localhost:5082/queuenumber'),
     );
 
     if (response.statusCode != 200) {
@@ -27,11 +27,11 @@ Future<String> drawUniqueNumber() async {
 
 //Sends a GET request to backend in which fetches the current number in the queue which defines what # in queue is getting serviced. 
 Future<String> continuouslyGetQueueNumber() async {
-  print('continuouslyGetQueueNumber called');
+  
   String test = "";
     try{
       var response = await http.get(
-        Uri.parse('http://localhost:5082/currentnumber/user'),
+        Uri.parse('http://localhost:5082/user/currentnumber'),
       );
 
       if (response.statusCode != 200) {
@@ -82,7 +82,6 @@ class _MyAppState extends State<MyApp> {
   
   //Main widget that builds the entire view. It's being rebuilt if something changes internally.
   //Widget tree is built using a basic 'Scaffold' with an AppBar.
-  //
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
