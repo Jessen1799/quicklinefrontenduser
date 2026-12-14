@@ -14,8 +14,8 @@ To setup project - Enter project terminal
 ```
 flutter pub get
 ```
-Make sure to run [QuickLine backend](https://github.com/Jessen1799/QuickLine)
-To access User UI, run the project
+* Make sure to run [QuickLine backend](https://github.com/Jessen1799/QuickLine)
+* To access User UI, run the project
 
 
 ## Authors
